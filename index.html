@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderLust Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#f8f5f0;--bg2:#ffffff;--bg3:#f0ebe2;
+--text:#1a1208;--text2:#5c4a2a;--text3:#9e8a6a;
+--accent:#c8841a;--accent2:#e8a830;--accent3:#f5c842;
+--card:#ffffff;--border:#e8dcc8;--nav:#ffffffee;
+--shadow:0 4px 24px rgba(0,0,0,0.08);
+--shadow2:0 12px 48px rgba(0,0,0,0.15);
+}
+[data-theme="dark"]{
+--bg:#0f0d0a;--bg2:#1a1510;--bg3:#221d14;
+--text:#f5ede0;--text2:#c8a87a;--text3:#8a7055;
+--accent:#e8a830;--accent2:#f5c842;--accent3:#ffd966;
+--card:#1e1810;--border:#3a3020;--nav:#0f0d0aee;
+--shadow:0 4px 24px rgba(0,0,0,0.4);
+--shadow2:0 12px 48px rgba(0,0,0,0.6);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);transition:all 0.3s ease;min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 2rem;height:70px;display:flex;align-items:center;justify-content:space-between;transition:all 0.3s}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--accent);letter-spacing:-0.5px;cursor:pointer}
+.logo span{color:var(--text)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text2);font-size:0.9rem;font-weight:500;transition:color 0.2s;cursor:pointer}
+.nav-links a:hover{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.theme-btn{background:var(--bg3);border:1px solid var(--border);border-radius:50px;padding:6px 14px;cursor:pointer;font-size:0.85rem;color:var(--text);transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+.cta-nav{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 20px;font-size:0.85rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.cta-nav:hover{background:var(--accent2);transform:translateY(-1px)}
+.admin-btn{background:transparent;border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:0.8rem;color:var(--text3);cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.admin-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* PAGES */
+.page{display:none;padding-top:70px;min-height:100vh;animation:fadeIn 0.4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{position:relative;height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:linear-gradient(135deg,var(--bg) 0%,var(--bg3) 100%)}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1600&q=80') center/cover;opacity:0.15;transition:opacity 0.3s}
+[data-theme="dark"] .hero-bg{opacity:0.08}
+.hero-content{position:relative;z-index:1;max-width:800px;padding:2rem}
+.hero-badge{display:inline-block;background:var(--accent);color:#fff;font-size:0.75rem;font-weight:600;padding:6px 16px;border-radius:50px;margin-bottom:1.5rem;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:700;line-height:1.1;margin-bottom:1.5rem;color:var(--text)}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{font-size:1.1rem;color:var(--text2);max-width:500px;margin:0 auto 2.5rem;line-height:1.7}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:14px 32px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:var(--shadow2)}
+.btn-outline{background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:10px;padding:12px 32px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.btn-outline:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
+
+/* STATS */
+.stats-bar{background:var(--accent);padding:1.5rem 3rem;display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem}
+.stat-item{text-align:center;color:#fff}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700}
+.stat-label{font-size:0.8rem;opacity:0.85;margin-top:2px}
+
+/* SECTION */
+.section{padding:5rem 2rem;max-width:1200px;margin:0 auto}
+.section-head{text-align:center;margin-bottom:3rem}
+.section-tag{display:inline-block;color:var(--accent);font-size:0.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.75rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--text);line-height:1.2}
+.section-sub{color:var(--text2);margin-top:0.75rem;font-size:1.05rem;line-height:1.7}
+
+/* PACKAGES GRID */
+.packages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2rem}
+.pkg-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.3s;cursor:pointer;position:relative}
+.pkg-card:hover{transform:translateY(-6px);box-shadow:var(--shadow2);border-color:var(--accent)}
+.pkg-img{width:100%;height:220px;object-fit:cover;display:block}
+.pkg-img-placeholder{width:100%;height:220px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,var(--bg3),var(--bg2))}
+.pkg-badge{position:absolute;top:14px;left:14px;background:var(--accent);color:#fff;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:50px;text-transform:uppercase;letter-spacing:0.5px}
+.pkg-body{padding:1.5rem}
+.pkg-location{color:var(--text3);font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.4rem;display:flex;align-items:center;gap:4px}
+.pkg-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:0.5rem}
+.pkg-desc{color:var(--text2);font-size:0.88rem;line-height:1.6;margin-bottom:1rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pkg-meta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.pkg-meta-item{display:flex;align-items:center;gap:4px;font-size:0.8rem;color:var(--text3);background:var(--bg3);padding:4px 10px;border-radius:50px}
+.pkg-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:1rem}
+.pkg-price{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--accent)}
+.pkg-price small{font-family:'DM Sans',sans-serif;font-size:0.75rem;color:var(--text3);font-weight:400}
+.pkg-book-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:0.85rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.pkg-book-btn:hover{background:var(--accent2)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--card);border-radius:20px;max-width:700px;width:100%;max-height:90vh;overflow-y:auto;position:relative;transform:scale(0.9);transition:transform 0.3s}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal-img{width:100%;height:300px;object-fit:cover;border-radius:20px 20px 0 0}
+.modal-img-placeholder{width:100%;height:300px;display:flex;align-items:center;justify-content:center;font-size:5rem;background:linear-gradient(135deg,var(--bg3),var(--bg2));border-radius:20px 20px 0 0}
+.modal-body{padding:2rem}
+.modal-close{position:absolute;top:1rem;right:1rem;background:rgba(0,0,0,0.5);color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.modal-close:hover{background:rgba(0,0,0,0.8)}
+.modal-tag{color:var(--accent);font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.5rem}
+.modal-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:1rem}
+.modal-desc{color:var(--text2);line-height:1.8;margin-bottom:1.5rem}
+.modal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem}
+.modal-stat{background:var(--bg3);border-radius:10px;padding:1rem;text-align:center}
+.modal-stat-val{font-weight:700;color:var(--accent);font-size:1.1rem}
+.modal-stat-label{font-size:0.75rem;color:var(--text3);margin-top:2px}
+.incl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:1.5rem}
+.incl-item{display:flex;align-items:center;gap:8px;font-size:0.88rem;color:var(--text2)}
+.incl-icon{color:var(--accent);font-weight:700}
+.modal-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.wa-btn{background:#25d366;color:#fff;border:none;border-radius:10px;padding:12px 28px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;flex:1;display:flex;align-items:center;justify-content:center;gap:8px}
+.wa-btn:hover{background:#20ba5a;transform:translateY(-2px)}
+.call-btn{background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:10px;padding:12px 28px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;flex:1}
+.call-btn:hover{background:var(--accent);color:#fff}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-info h3{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:1rem}
+.contact-info p{color:var(--text2);line-height:1.8;margin-bottom:1.5rem}
+.contact-detail{display:flex;align-items:center;gap:12px;margin-bottom:1rem;padding:1rem;background:var(--bg3);border-radius:10px;border:1px solid var(--border)}
+.contact-detail-icon{width:40px;height:40px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0}
+.contact-detail-text strong{display:block;font-weight:600;color:var(--text);font-size:0.9rem}
+.contact-detail-text span{color:var(--text2);font-size:0.85rem}
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:0.85rem;font-weight:600;color:var(--text2);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.9rem;transition:border-color 0.2s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group textarea{resize:vertical;min-height:100px}
+.wa-contact-btn{width:100%;background:#25d366;color:#fff;border:none;border-radius:10px;padding:14px;font-size:1rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:0.75rem;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.2s}
+.wa-contact-btn:hover{background:#20ba5a}
+.submit-btn{width:100%;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:14px;font-size:1rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.submit-btn:hover{background:var(--accent2)}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2rem}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;transition:all 0.3s;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent3));transform:scaleX(0);transition:transform 0.3s;transform-origin:left}
+.feature-card:hover::before{transform:scaleX(1)}
+.feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2)}
+.feature-icon{font-size:2rem;margin-bottom:1rem}
+.feature-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;margin-bottom:0.5rem}
+.feature-desc{color:var(--text2);font-size:0.88rem;line-height:1.6}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2rem}
+.testi-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem}
+.testi-stars{color:var(--accent);font-size:1rem;margin-bottom:1rem;letter-spacing:2px}
+.testi-text{color:var(--text2);font-size:0.9rem;line-height:1.7;margin-bottom:1.25rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.9rem}
+.testi-name{font-weight:600;font-size:0.9rem}
+.testi-loc{color:var(--text3);font-size:0.8rem}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 2rem 1.5rem}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2rem}
+.footer-brand .logo{font-size:1.4rem;display:block;margin-bottom:0.75rem}
+.footer-desc{color:var(--text2);font-size:0.85rem;line-height:1.7;margin-bottom:1rem}
+.footer-col h4{font-weight:700;font-size:0.9rem;margin-bottom:1rem;color:var(--text)}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:0.5rem}
+.footer-links a{color:var(--text2);text-decoration:none;font-size:0.85rem;transition:color 0.2s;cursor:pointer}
+.footer-links a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;text-align:center;color:var(--text3);font-size:0.8rem;max-width:1200px;margin:0 auto}
+
+/* ADMIN PANEL */
+.admin-page{background:var(--bg);min-height:100vh;padding-top:70px}
+.admin-layout{display:flex;min-height:calc(100vh - 70px)}
+.admin-sidebar{width:240px;background:var(--card);border-right:1px solid var(--border);padding:1.5rem 0;flex-shrink:0;position:sticky;top:70px;height:calc(100vh - 70px);overflow-y:auto}
+.admin-sidebar h3{font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);padding:0 1.25rem;margin-bottom:0.5rem;margin-top:1.5rem}
+.admin-sidebar h3:first-child{margin-top:0}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 1.25rem;font-size:0.88rem;color:var(--text2);cursor:pointer;transition:all 0.2s;border-left:3px solid transparent}
+.sidebar-item:hover{background:var(--bg3);color:var(--text)}
+.sidebar-item.active{background:rgba(200,132,26,0.1);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.admin-main{flex:1;padding:2rem;overflow-y:auto}
+.admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem}
+.admin-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.admin-stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.admin-stat-card .num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--accent)}
+.admin-stat-card .lbl{font-size:0.8rem;color:var(--text3);margin-top:4px}
+
+/* ADMIN TABLE */
+.admin-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:2rem}
+.admin-card-head{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.admin-card-head h3{font-weight:700;font-size:1rem}
+.add-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.add-btn:hover{background:var(--accent2)}
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th{text-align:left;padding:10px 1.5rem;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);background:var(--bg3);border-bottom:1px solid var(--border)}
+.admin-table td{padding:12px 1.5rem;font-size:0.88rem;color:var(--text2);border-bottom:1px solid var(--border)}
+.admin-table tr:last-child td{border-bottom:none}
+.admin-table tr:hover td{background:var(--bg3)}
+.status-badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:0.75rem;font-weight:600}
+.status-active{background:rgba(34,197,94,0.15);color:#16a34a}
+.status-inactive{background:rgba(239,68,68,0.15);color:#dc2626}
+.action-btns{display:flex;gap:6px}
+.edit-btn,.del-btn{border:none;border-radius:6px;padding:5px 12px;font-size:0.8rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;transition:all 0.2s}
+.edit-btn{background:rgba(200,132,26,0.15);color:var(--accent)}
+.edit-btn:hover{background:var(--accent);color:#fff}
+.del-btn{background:rgba(239,68,68,0.1);color:#dc2626}
+.del-btn:hover{background:#dc2626;color:#fff}
+
+/* PKG FORM */
+.pkg-form{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.form-full{grid-column:1/-1}
+.form-section-title{font-weight:700;font-size:0.9rem;color:var(--text);margin-bottom:0.75rem;margin-top:0.5rem;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.save-btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 32px;font-size:0.95rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.save-btn:hover{background:var(--accent2);transform:translateY(-1px)}
+.cancel-btn{background:transparent;color:var(--text2);border:1px solid var(--border);border-radius:10px;padding:12px 24px;font-size:0.95rem;cursor:pointer;font-family:'DM Sans',sans-serif;margin-right:10px;transition:all 0.2s}
+.cancel-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* SETTINGS */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.settings-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem}
+.settings-card h3{font-weight:700;margin-bottom:1.25rem;font-size:1rem}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 0;border-bottom:1px solid var(--border)}
+.toggle-row:last-child{border-bottom:none}
+.toggle-label{font-size:0.88rem;color:var(--text2)}
+.toggle{width:42px;height:24px;background:var(--border);border-radius:50px;position:relative;cursor:pointer;transition:background 0.2s}
+.toggle.on{background:var(--accent)}
+.toggle::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;background:#fff;border-radius:50%;transition:transform 0.2s}
+.toggle.on::after{transform:translateX(18px)}
+
+/* SEARCH FILTER */
+.filter-bar{display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;align-items:center}
+.search-input{flex:1;min-width:200px;padding:10px 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg2);color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s}
+.search-input:focus{border-color:var(--accent)}
+.filter-select{padding:10px 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg2);color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;cursor:pointer}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--accent);color:#fff;padding:12px 24px;border-radius:10px;font-weight:600;font-size:0.9rem;z-index:9999;transform:translateY(100px);opacity:0;transition:all 0.3s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* SCROLL ANIMATION */
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* WHATSAPP FLOAT */
+.wa-float{position:fixed;bottom:2rem;left:2rem;z-index:900;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 4px 20px rgba(37,211,102,0.5);cursor:pointer;transition:all 0.2s;text-decoration:none}
+.wa-float:hover{transform:scale(1.1);background:#20ba5a}
+
+@media(max-width:768px){
+.contact-wrap{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+.admin-stats{grid-template-columns:repeat(2,1fr)}
+.admin-layout{flex-direction:column}
+.admin-sidebar{width:100%;position:relative;top:0;height:auto}
+.form-grid{grid-template-columns:1fr}
+.settings-grid{grid-template-columns:1fr}
+.modal-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="logo" onclick="showPage('home')">✈ Wander<span>Lust</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home')">Home</a></li>
+    <li><a onclick="showPage('packages')">Packages</a></li>
+    <li><a onclick="showPage('contact')">Contact</a></li>
+    <li><a onclick="showPage('about')">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" onclick="toggleTheme()">
+      <span id="themeIcon">🌙</span> <span id="themeLabel">Dark</span>
+    </button>
+    <button class="admin-btn" onclick="showAdminLogin()">⚙ Admin</button>
+    <button class="cta-nav" onclick="showPage('packages')">Explore Packages</button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✈ Premium Travel Experiences</div>
+      <h1>Discover the World<br>with <em>Wanderlust</em></h1>
+      <p>Curated travel packages to the most breathtaking destinations on Earth. Your dream vacation, perfectly planned.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('packages')">Explore Packages</button>
+        <button class="btn-outline" onclick="showPage('contact')">Talk to Expert</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num" id="statPackages">0</div><div class="stat-label">Tour Packages</div></div>
+    <div class="stat-item"><div class="stat-num">12K+</div><div class="stat-label">Happy Travelers</div></div>
+    <div class="stat-item"><div class="stat-num">45+</div><div class="stat-label">Destinations</div></div>
+    <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label">Average Rating</div></div>
+  </div>
+
+  <!-- WHY CHOOSE US -->
+  <div class="section">
+    <div class="section-head reveal">
+      <div class="section-tag">Why Choose Us</div>
+      <h2 class="section-title">Travel with Confidence</h2>
+      <p class="section-sub">We make every journey unforgettable</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal"><div class="feature-icon">🏆</div><div class="feature-title">Expert Curated</div><div class="feature-desc">Handpicked destinations and experiences by travel experts with 15+ years of knowledge.</div></div>
+      <div class="feature-card reveal"><div class="feature-icon">💰</div><div class="feature-title">Best Price Guarantee</div><div class="feature-desc">We match any lower price you find. Transparent pricing with no hidden charges.</div></div>
+      <div class="feature-card reveal"><div class="feature-icon">🛡️</div><div class="feature-title">Safe & Secure</div><div class="feature-desc">100% secure booking with comprehensive travel insurance for every package.</div></div>
+      <div class="feature-card reveal"><div class="feature-icon">📞</div><div class="feature-title">24/7 Support</div><div class="feature-desc">Round the clock assistance via WhatsApp, call, or email. We're always there for you.</div></div>
+    </div>
+  </div>
+
+  <!-- FEATURED PACKAGES -->
+  <div style="background:var(--bg3);padding:3rem 0">
+    <div class="section" style="padding-top:0;padding-bottom:0">
+      <div class="section-head reveal">
+        <div class="section-tag">Popular Packages</div>
+        <h2 class="section-title">Trending Destinations</h2>
+        <p class="section-sub">Most loved packages by our travelers</p>
+      </div>
+      <div class="packages-grid" id="featuredPackages"></div>
+      <div style="text-align:center;margin-top:2.5rem">
+        <button class="btn-outline" onclick="showPage('packages')">View All Packages →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="section">
+    <div class="section-head reveal">
+      <div class="section-tag">Reviews</div>
+      <h2 class="section-title">What Travelers Say</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><div class="testi-text">"Absolutely magical experience! The Maldives package was beyond our expectations. Every detail was perfect."</div><div class="testi-author"><div class="testi-avatar">PR</div><div><div class="testi-name">Priya Raj</div><div class="testi-loc">Mumbai, India</div></div></div></div>
+      <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><div class="testi-text">"WanderLust made our Europe trip seamless. The hotels, transfers, everything was top notch. Highly recommended!"</div><div class="testi-author"><div class="testi-avatar">AM</div><div><div class="testi-name">Arjun Mehta</div><div class="testi-loc">Delhi, India</div></div></div></div>
+      <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><div class="testi-text">"Their WhatsApp support was incredible. Any query was resolved within minutes. Best travel agency ever!"</div><div class="testi-author"><div class="testi-avatar">SK</div><div><div class="testi-name">Sneha Kapoor</div><div class="testi-loc">Bangalore, India</div></div></div></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">✈ Wander<span>Lust</span></span>
+        <p class="footer-desc">Creating extraordinary travel experiences since 2010. Your trusted partner for world-class vacations.</p>
+        <div style="display:flex;gap:10px">
+          <a href="#" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:0.8rem;color:var(--text2);text-decoration:none">Instagram</a>
+          <a href="#" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:0.8rem;color:var(--text2);text-decoration:none">Facebook</a>
+          <a href="#" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:0.8rem;color:var(--text2);text-decoration:none">YouTube</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('packages')">All Packages</a></li><li><a onclick="showPage('contact')">Contact Us</a></li><li><a onclick="showPage('about')">About Us</a></li></ul></div>
+      <div class="footer-col"><h4>Destinations</h4><ul class="footer-links"><li><a>Maldives</a></li><li><a>Europe</a></li><li><a>Bali</a></li><li><a>Thailand</a></li><li><a>Kashmir</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul class="footer-links"><li><a>📞 +91 98765 43210</a></li><li><a>📧 info@wanderlust.in</a></li><li><a>📍 New Delhi, India</a></li><li><a>🟢 WhatsApp Available</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© 2025 WanderLust Travel. All rights reserved. | Made with ❤️ for Travelers</div>
+  </footer>
+</div>
+
+<!-- PACKAGES PAGE -->
+<div class="page" id="page-packages">
+  <div class="section">
+    <div class="section-head reveal">
+      <div class="section-tag">Our Collection</div>
+      <h2 class="section-title">All Travel Packages</h2>
+      <p class="section-sub">Find your perfect getaway</p>
+    </div>
+    <div class="filter-bar">
+      <input type="text" class="search-input" id="searchInput" placeholder="🔍 Search destinations, packages..." oninput="filterPackages()">
+      <select class="filter-select" id="filterCategory" onchange="filterPackages()">
+        <option value="">All Categories</option>
+        <option value="beach">Beach & Island</option>
+        <option value="adventure">Adventure</option>
+        <option value="cultural">Cultural</option>
+        <option value="honeymoon">Honeymoon</option>
+        <option value="family">Family</option>
+        <option value="pilgrimage">Pilgrimage</option>
+      </select>
+      <select class="filter-select" id="filterSort" onchange="filterPackages()">
+        <option value="">Sort By</option>
+        <option value="price_low">Price: Low to High</option>
+        <option value="price_high">Price: High to Low</option>
+        <option value="duration">Duration</option>
+      </select>
+    </div>
+    <div class="packages-grid" id="allPackages"></div>
+    <div id="noPackages" style="display:none;text-align:center;padding:3rem;color:var(--text3)">
+      <div style="font-size:3rem;margin-bottom:1rem">🔍</div>
+      <div>No packages found matching your search</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT PAGE -->
+<div class="page" id="page-contact">
+  <div class="section">
+    <div class="section-head reveal">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Let's Plan Your Trip</h2>
+      <p class="section-sub">Our travel experts are ready to help you</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <h3>We're Here to Help</h3>
+        <p>Whether you have questions about our packages, need a custom itinerary, or want to book instantly — reach out through any channel that's comfortable for you.</p>
+        <div class="contact-detail"><div class="contact-detail-icon">📞</div><div class="contact-detail-text"><strong>Call Us</strong><span>+91 98765 43210 (9AM–8PM IST)</span></div></div>
+        <div class="contact-detail"><div class="contact-detail-icon">🟢</div><div class="contact-detail-text"><strong>WhatsApp</strong><span>+91 98765 43210 (Instant Response)</span></div></div>
+        <div class="contact-detail"><div class="contact-detail-icon">📧</div><div class="contact-detail-text"><strong>Email</strong><span id="contactEmail">info@wanderlust.in</span></div></div>
+        <div class="contact-detail"><div class="contact-detail-icon">📍</div><div class="contact-detail-text"><strong>Office</strong><span id="contactAddress">123 Travel Tower, Connaught Place, New Delhi - 110001</span></div></div>
+        <div style="margin-top:1.5rem">
+          <button class="wa-btn" style="border-radius:10px;padding:14px 28px;font-size:0.95rem" onclick="openWhatsApp('Hi! I want to enquire about your travel packages.')">
+            💬 Chat on WhatsApp Now
+          </button>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:1.5rem">Send us a Message</h3>
+        <div class="form-group"><label>Full Name</label><input type="text" id="cName" placeholder="Your name"></div>
+        <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" id="cPhone" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="cEmail" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Interested Package</label>
+          <select id="cPackage"><option value="">Select a Package</option></select>
+        </div>
+        <div class="form-group"><label>Travel Dates</label><input type="date" id="cDate"></div>
+        <div class="form-group"><label>Message</label><textarea id="cMsg" placeholder="Tell us about your travel plans, group size, special requirements..."></textarea></div>
+        <button class="wa-contact-btn" onclick="sendWhatsAppEnquiry()">💬 Send via WhatsApp</button>
+        <button class="submit-btn" onclick="submitForm()">Send Message ✉️</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT PAGE -->
+<div class="page" id="page-about">
+  <div class="section">
+    <div class="section-head reveal">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">About WanderLust</h2>
+    </div>
+    <div style="max-width:800px;margin:0 auto">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2.5rem;margin-bottom:2rem" class="reveal">
+        <p style="font-size:1.05rem;line-height:1.9;color:var(--text2)">WanderLust Travel was founded in 2010 with a simple dream — to make extraordinary travel accessible to everyone. What started as a small travel consultancy in New Delhi has grown into one of India's most trusted travel brands, having served over 12,000 happy travelers across 45+ destinations worldwide.</p>
+        <p style="font-size:1.05rem;line-height:1.9;color:var(--text2);margin-top:1rem">Our team of experienced travel experts handpicks every destination, hotel, and experience to ensure that every journey we craft is nothing short of perfect. We believe travel transforms lives, and we are committed to making every trip a cherished memory.</p>
+      </div>
+      <div class="features-grid" style="grid-template-columns:repeat(2,1fr)">
+        <div class="feature-card reveal"><div class="feature-icon">🌍</div><div class="feature-title">15+ Years Experience</div><div class="feature-desc">Over a decade of crafting perfect travel experiences worldwide.</div></div>
+        <div class="feature-card reveal"><div class="feature-icon">👨‍💼</div><div class="feature-title">Expert Team</div><div class="feature-desc">30+ dedicated travel specialists, available 24/7 for your needs.</div></div>
+        <div class="feature-card reveal"><div class="feature-icon">🏅</div><div class="feature-title">Award Winning</div><div class="feature-desc">Best Travel Agency Award — India Travel Awards 2023 & 2024.</div></div>
+        <div class="feature-card reveal"><div class="feature-icon">💚</div><div class="feature-title">Eco Responsible</div><div class="feature-desc">Committed to sustainable and responsible tourism practices.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div class="page" id="page-admin">
+  <div class="admin-layout">
+    <div class="admin-sidebar">
+      <h3>Dashboard</h3>
+      <div class="sidebar-item active" onclick="adminNav('dashboard',this)">📊 Overview</div>
+      <div class="sidebar-item" onclick="adminNav('packages-list',this)">📦 Packages</div>
+      <div class="sidebar-item" onclick="adminNav('add-package',this)">➕ Add Package</div>
+      <h3>Settings</h3>
+      <div class="sidebar-item" onclick="adminNav('settings',this)">⚙️ Site Settings</div>
+      <div class="sidebar-item" onclick="adminNav('contact-settings',this)">📞 Contact Info</div>
+      <h3>Account</h3>
+      <div class="sidebar-item" onclick="logout()">🚪 Logout</div>
+    </div>
+    <div class="admin-main">
+      <!-- DASHBOARD -->
+      <div id="admin-dashboard">
+        <div class="admin-header">
+          <div class="admin-title">Dashboard</div>
+          <div style="font-size:0.85rem;color:var(--text3)">Welcome back, Admin 👋</div>
+        </div>
+        <div class="admin-stats">
+          <div class="admin-stat-card"><div class="num" id="aDashPkg">0</div><div class="lbl">Total Packages</div></div>
+          <div class="admin-stat-card"><div class="num">12,456</div><div class="lbl">Total Visitors</div></div>
+          <div class="admin-stat-card"><div class="num">348</div><div class="lbl">Enquiries This Month</div></div>
+          <div class="admin-stat-card"><div class="num">4.9★</div><div class="lbl">Avg. Rating</div></div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head"><h3>Recent Packages</h3><button class="add-btn" onclick="adminNav('add-package',null)">+ Add Package</button></div>
+          <table class="admin-table" id="dashPkgTable">
+            <thead><tr><th>Package Name</th><th>Destination</th><th>Price</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="dashPkgBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PACKAGES LIST -->
+      <div id="admin-packages-list" style="display:none">
+        <div class="admin-header">
+          <div class="admin-title">Manage Packages</div>
+          <button class="add-btn" onclick="adminNav('add-package',null)">+ Add New Package</button>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head"><h3>All Packages (<span id="pkgCount">0</span>)</h3></div>
+          <table class="admin-table">
+            <thead><tr><th>Name</th><th>Location</th><th>Category</th><th>Price</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="adminPkgBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADD/EDIT PACKAGE -->
+      <div id="admin-add-package" style="display:none">
+        <div class="admin-header">
+          <div class="admin-title" id="formTitle">Add New Package</div>
+        </div>
+        <div class="pkg-form">
+          <input type="hidden" id="editId">
+          <div class="form-section-title">Basic Information</div>
+          <div class="form-grid">
+            <div class="form-group"><label>Package Name *</label><input type="text" id="pkgName" placeholder="e.g. Maldives Luxury Escape"></div>
+            <div class="form-group"><label>Location / Destination *</label><input type="text" id="pkgLocation" placeholder="e.g. Maldives"></div>
+            <div class="form-group"><label>Category *</label>
+              <select id="pkgCategory" style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none">
+                <option value="beach">Beach & Island</option><option value="adventure">Adventure</option><option value="cultural">Cultural</option><option value="honeymoon">Honeymoon</option><option value="family">Family</option><option value="pilgrimage">Pilgrimage</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Badge Text (Optional)</label><input type="text" id="pkgBadge" placeholder="e.g. Best Seller, New, Hot Deal"></div>
+            <div class="form-group"><label>Price per Person (₹) *</label><input type="number" id="pkgPrice" placeholder="e.g. 45000"></div>
+            <div class="form-group"><label>Duration *</label><input type="text" id="pkgDuration" placeholder="e.g. 5N / 6D"></div>
+            <div class="form-group"><label>Group Size</label><input type="text" id="pkgGroup" placeholder="e.g. 2-12 Persons"></div>
+            <div class="form-group"><label>Best Season</label><input type="text" id="pkgSeason" placeholder="e.g. Oct - Mar"></div>
+            <div class="form-group form-full"><label>Short Description *</label><textarea id="pkgDesc" placeholder="Brief description of the package (2-3 sentences)" rows="3"></textarea></div>
+            <div class="form-group form-full"><label>Detailed Description</label><textarea id="pkgDetailDesc" placeholder="Detailed itinerary and package details..." rows="5"></textarea></div>
+            <div class="form-group form-full"><label>Image URL</label><input type="url" id="pkgImg" placeholder="https://images.unsplash.com/..."></div>
+            <div class="form-group form-full"><label>Inclusions (comma separated)</label><input type="text" id="pkgInclusions" placeholder="Hotel, Flights, Meals, Airport Transfer, Sightseeing, Guide"></div>
+          </div>
+          <div class="form-section-title" style="margin-top:1.5rem">Highlights (one per line)</div>
+          <div class="form-group"><textarea id="pkgHighlights" rows="4" placeholder="Private beach access&#10;Snorkeling & diving&#10;Sunset cruise&#10;Spa treatment"></textarea></div>
+          <div style="display:flex;align-items:center;gap:1rem;margin-top:0.5rem">
+            <label style="font-size:0.85rem;font-weight:600;color:var(--text2)">Status:</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="pkgStatus" id="statusActive" value="active" checked> <span style="font-size:0.88rem">Active</span></label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="pkgStatus" id="statusInactive" value="inactive"> <span style="font-size:0.88rem">Inactive</span></label>
+          </div>
+          <div style="margin-top:2rem">
+            <button class="cancel-btn" onclick="adminNav('packages-list',null)">Cancel</button>
+            <button class="save-btn" onclick="savePackage()">Save Package ✓</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="admin-settings" style="display:none">
+        <div class="admin-header"><div class="admin-title">Site Settings</div></div>
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>General Settings</h3>
+            <div class="form-group"><label>Site Name</label><input type="text" id="sSiteName" value="WanderLust Travel"></div>
+            <div class="form-group"><label>Tagline</label><input type="text" id="sTagline" value="Discover the World with WanderLust"></div>
+            <div class="form-group"><label>WhatsApp Number</label><input type="text" id="sWA" value="+919876543210"></div>
+            <button class="save-btn" onclick="saveSettings()">Save Settings</button>
+          </div>
+          <div class="settings-card">
+            <h3>Feature Toggles</h3>
+            <div class="toggle-row"><span class="toggle-label">Show WhatsApp Float Button</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="toggle-row"><span class="toggle-label">Show Package Badges</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="toggle-row"><span class="toggle-label">Show Testimonials Section</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="toggle-row"><span class="toggle-label">Enable Online Enquiry Form</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="toggle-row"><span class="toggle-label">Show Statistics Bar</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT SETTINGS -->
+      <div id="admin-contact-settings" style="display:none">
+        <div class="admin-header"><div class="admin-title">Contact Information</div></div>
+        <div class="settings-grid">
+          <div class="settings-card" style="grid-column:1/-1">
+            <h3>Update Contact Details</h3>
+            <div class="form-grid">
+              <div class="form-group"><label>Phone Number</label><input type="tel" id="cPhone2" value="+91 98765 43210"></div>
+              <div class="form-group"><label>WhatsApp Number (with country code)</label><input type="tel" id="cWA2" value="+919876543210"></div>
+              <div class="form-group"><label>Email Address</label><input type="email" id="cEmail2" value="info@wanderlust.in"></div>
+              <div class="form-group"><label>Office Hours</label><input type="text" id="cHours" value="9AM – 8PM IST (Mon–Sat)"></div>
+              <div class="form-group form-full"><label>Office Address</label><textarea id="cAddr" rows="2">123 Travel Tower, Connaught Place, New Delhi - 110001</textarea></div>
+            </div>
+            <div style="margin-top:1rem"><button class="save-btn" onclick="saveContactInfo()">Update Contact Info</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGE DETAIL MODAL -->
+<div class="modal-overlay" id="pkgModal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal-overlay" id="adminModal" onclick="closeAdminModal(event)">
+  <div class="modal" style="max-width:420px">
+    <button class="modal-close" onclick="document.getElementById('adminModal').classList.remove('open')">✕</button>
+    <div style="padding:2.5rem">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:0.5rem">Admin Login</h2>
+      <p style="color:var(--text3);font-size:0.88rem;margin-bottom:2rem">Access the admin panel</p>
+      <div class="form-group"><label>Username</label><input type="text" id="adminUser" placeholder="admin"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="adminPass" placeholder="••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <p style="font-size:0.78rem;color:var(--text3);margin-bottom:1.25rem">Default: admin / admin123</p>
+      <button class="submit-btn" onclick="doLogin()">Login →</button>
+    </div>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" id="waFloat" onclick="openWhatsApp('Hi! I want to know about your travel packages.')">💬</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// =================== DATA STORE ===================
+let packages = [
+  {id:1,name:"Maldives Luxury Escape",location:"Maldives",category:"honeymoon",badge:"Best Seller",price:85000,duration:"5N / 6D",group:"2 Persons",season:"Oct - Apr",desc:"Indulge in overwater bungalows, pristine beaches, and world-class diving in the jewel of the Indian Ocean.",detailDesc:"Experience the ultimate luxury holiday in the Maldives. Stay in a stunning overwater villa with direct lagoon access, enjoy gourmet dining, snorkeling in vibrant coral reefs, and unforgettable sunset cruises.",img:"https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=800&q=80",inclusions:["Overwater Villa","All Meals","Return Flights","Airport Speedboat","Snorkeling Gear","Sunset Cruise"],highlights:["Private beach access","World-class snorkeling & diving","Sunset dolphin cruise","Couples spa treatment","Candlelight beach dinner"],status:"active",emoji:"🏝️"},
+  {id:2,name:"Europe Grand Tour",location:"Europe (7 Countries)",category:"cultural",badge:"New",price:1,duration:"12N / 13D",group:"2-12 Persons",season:"Apr - Sep",desc:"Explore Paris, Rome, Amsterdam, Prague, and more in one epic European adventure.",detailDesc:"A meticulously crafted journey through Europe's most iconic cities. From the Eiffel Tower to the Colosseum, experience centuries of culture, art, and cuisine.",img:"https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=800&q=80",inclusions:["4-Star Hotels","Daily Breakfast","Sightseeing Bus","Flight Tickets","Travel Insurance","Expert Guide"],highlights:["Eiffel Tower at night","Vatican Museums","Amsterdam canals","Prague Castle","Swiss Alps train ride"],status:"active",emoji:"🗼",price:125000},
+  {id:3,name:"Kashmir Paradise",location:"Jammu & Kashmir",category:"adventure",badge:"Hot Deal",price:28000,duration:"6N / 7D",group:"2-15 Persons",season:"Mar - Oct",desc:"Experience heaven on Earth — snow-capped peaks, serene Dal Lake, and meadows of flowers.",detailDesc:"Discover why Kashmir is called Paradise on Earth. Float on a traditional shikara, trek through Gulmarg's meadows, and witness the breathtaking beauty of Pahalgam.",img:"https://images.unsplash.com/photo-1601701119533-fde78f6f6a44?w=800&q=80",inclusions:["Deluxe Houseboat","All Meals","Shikara Ride","Gulmarg Cable Car","Pahalgam Tour","Airport Transfer"],highlights:["Dal Lake shikara ride","Gulmarg gondola","Betaab Valley","Mughal Gardens","Snow activities"],status:"active",emoji:"🏔️"},
+  {id:4,name:"Bali Bliss Package",location:"Bali, Indonesia",category:"beach",badge:"",price:55000,duration:"7N / 8D",group:"2-8 Persons",season:"May - Sep",desc:"From rice terraces to temple sunsets, Bali offers an enchanting blend of culture and beaches.",detailDesc:"Immerse yourself in Bali's spiritual charm. Visit ancient temples, watch traditional Kecak dance, surf the waves of Kuta, and relax in luxury villas surrounded by rice paddies.",img:"https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80",inclusions:["Private Villa","Daily Breakfast","Temple Tour","Spa Session","Airport Transfer","Surfing Lesson"],highlights:["Ubud rice terraces","Tanah Lot sunset","Kuta beach surfing","Tegallalang swing","Traditional spa"],status:"active",emoji:"🌺"},
+  {id:5,name:"Rajasthan Royal Journey",location:"Rajasthan, India",category:"cultural",badge:"",price:35000,duration:"8N / 9D",group:"2-20 Persons",season:"Oct - Mar",desc:"Traverse the land of kings — magnificent forts, vibrant markets, and the golden Thar Desert.",detailDesc:"A royal expedition through Jaipur, Jodhpur, Jaisalmer, and Udaipur. Ride elephants, sleep in desert camps, and explore India's most magnificent palaces.",img:"https://images.unsplash.com/photo-1599661046289-e31897846e41?w=800&q=80",inclusions:["Heritage Hotels","All Meals","Camel Safari","Elephant Ride","Fort Entries","AC Transport"],highlights:["Amber Fort elephant ride","Desert camel safari","Jaisalmer sand dunes","Lake Pichola boat","Hawa Mahal"],status:"active",emoji:"🏰"},
+  {id:6,name:"Thailand Adventure",location:"Thailand",category:"adventure",badge:"Popular",price:42000,duration:"6N / 7D",group:"2-10 Persons",season:"Nov - Apr",desc:"From Bangkok's temples to Phuket's beaches and Chiang Mai's elephants — Thailand has it all.",detailDesc:"A perfectly balanced Thai adventure. Experience Bangkok's vibrant street food scene, island hop in Krabi, swim with elephants in Chiang Mai, and relax on pristine beaches.",img:"https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&q=80",inclusions:["4-Star Hotels","Daily Breakfast","Bangkok City Tour","Island Hopping","Elephant Sanctuary","Flights"],highlights:["Temple of Dawn","Phi Phi Islands","Elephant sanctuary","Street food tour","Floating market"],status:"active",emoji:"🐘"}
+];
+
+let settings={siteName:"WanderLust Travel",waNumber:"+919876543210",email:"info@wanderlust.in",address:"123 Travel Tower, Connaught Place, New Delhi - 110001"};
+let isDark=false,isAdmin=false,nextId=7,editingId=null;
+
+// =================== INIT ===================
+function init(){renderFeatured();renderAllPackages();updateStats();populateContactSelect();initScrollReveal()}
+
+function updateStats(){
+  let active=packages.filter(p=>p.status==='active').length;
+  document.getElementById('statPackages').textContent=active+'+';
+  document.getElementById('aDashPkg').textContent=packages.length;
+}
+
+function populateContactSelect(){
+  let sel=document.getElementById('cPackage');
+  sel.innerHTML='<option value="">Select a Package</option>';
+  packages.filter(p=>p.status==='active').forEach(p=>{
+    let o=document.createElement('option');o.value=p.name;o.textContent=p.name;sel.appendChild(o);
+  });
+}
+
+// =================== PACKAGE CARD ===================
+function createCard(pkg,onclick=''){
+  let imgContent=pkg.img?`<img src="${pkg.img}" class="pkg-img" alt="${pkg.name}" onerror="this.parentElement.innerHTML='<div class=\\'pkg-img-placeholder\\'>${pkg.emoji||'🌍'}</div>'">`:`<div class="pkg-img-placeholder">${pkg.emoji||'🌍'}</div>`;
+  let badge=pkg.badge?`<div class="pkg-badge">${pkg.badge}</div>`:'';
+  let meta=`
+    <div class="pkg-meta-item">⏱ ${pkg.duration}</div>
+    ${pkg.group?`<div class="pkg-meta-item">👥 ${pkg.group}</div>`:''}
+    ${pkg.season?`<div class="pkg-meta-item">📅 ${pkg.season}</div>`:''}
+  `;
+  return`<div class="pkg-card" onclick="openPackage(${pkg.id})">
+    ${badge}${imgContent}
+    <div class="pkg-body">
+      <div class="pkg-location">📍 ${pkg.location}</div>
+      <div class="pkg-name">${pkg.name}</div>
+      <div class="pkg-desc">${pkg.desc}</div>
+      <div class="pkg-meta">${meta}</div>
+      <div class="pkg-footer">
+        <div class="pkg-price">₹${(pkg.price||0).toLocaleString('en-IN')}<small>/person</small></div>
+        <button class="pkg-book-btn" onclick="event.stopPropagation();openPackage(${pkg.id})">View Details</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderFeatured(){
+  let el=document.getElementById('featuredPackages');
+  let active=packages.filter(p=>p.status==='active').slice(0,3);
+  el.innerHTML=active.map(p=>createCard(p)).join('');
+}
+
+function renderAllPackages(){
+  let el=document.getElementById('allPackages');
+  let search=(document.getElementById('searchInput')||{value:''}).value.toLowerCase();
+  let cat=(document.getElementById('filterCategory')||{value:''}).value;
+  let sort=(document.getElementById('filterSort')||{value:''}).value;
+  let filtered=packages.filter(p=>{
+    if(p.status!=='active')return false;
+    if(search&&!p.name.toLowerCase().includes(search)&&!p.location.toLowerCase().includes(search))return false;
+    if(cat&&p.category!==cat)return false;
+    return true;
+  });
+  if(sort==='price_low')filtered.sort((a,b)=>a.price-b.price);
+  else if(sort==='price_high')filtered.sort((a,b)=>b.price-a.price);
+  else if(sort==='duration')filtered.sort((a,b)=>a.duration.localeCompare(b.duration));
+  el.innerHTML=filtered.map(p=>createCard(p)).join('');
+  document.getElementById('noPackages').style.display=filtered.length?'none':'block';
+}
+
+function filterPackages(){renderAllPackages()}
+
+// =================== MODAL ===================
+function openPackage(id){
+  let pkg=packages.find(p=>p.id===id);if(!pkg)return;
+  let imgContent=pkg.img?`<img src="${pkg.img}" class="modal-img" alt="${pkg.name}" onerror="this.className='modal-img-placeholder';this.innerHTML='${pkg.emoji||'🌍'}'">`:`<div class="modal-img-placeholder">${pkg.emoji||'🌍'}</div>`;
+  let inclHTML=(pkg.inclusions||[]).map(i=>`<div class="incl-item"><span class="incl-icon">✓</span>${i}</div>`).join('');
+  let highHTML=(pkg.highlights||[]).map(h=>`<div class="incl-item"><span class="incl-icon">★</span>${h}</div>`).join('');
+  document.getElementById('modalContent').innerHTML=`
+    ${imgContent}
+    <div class="modal-body">
+      <div class="modal-tag">📍 ${pkg.location} ${pkg.category?'· '+pkg.category:''}</div>
+      <div class="modal-title">${pkg.name}</div>
+      <div class="modal-desc">${pkg.detailDesc||pkg.desc}</div>
+      <div class="modal-grid">
+        <div class="modal-stat"><div class="modal-stat-val">₹${(pkg.price||0).toLocaleString('en-IN')}</div><div class="modal-stat-label">Per Person</div></div>
+        <div class="modal-stat"><div class="modal-stat-val">${pkg.duration}</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-val">${pkg.group||'Flexible'}</div><div class="modal-stat-label">Group Size</div></div>
+      </div>
+      ${inclHTML?`<div style="font-weight:700;margin-bottom:8px;font-size:0.9rem">Inclusions</div><div class="incl-grid">${inclHTML}</div>`:''}
+      ${highHTML?`<div style="font-weight:700;margin-bottom:8px;font-size:0.9rem">Highlights</div><div class="incl-grid">${highHTML}</div>`:''}
+      <div class="modal-actions">
+        <button class="wa-btn" onclick="openWhatsApp('Hi! I am interested in the ${pkg.name} package (₹${(pkg.price||0).toLocaleString('en-IN')}/person). Please share more details.')">💬 Book via WhatsApp</button>
+        <button class="call-btn" onclick="showToast('Call us: ${settings.waNumber}')">📞 Call to Book</button>
+      </div>
+    </div>`;
+  document.getElementById('pkgModal').classList.add('open');
+}
+
+function closeModal(e){if(e.target.id==='pkgModal')closeModalDirect()}
+function closeModalDirect(){document.getElementById('pkgModal').classList.remove('open')}
+function closeAdminModal(e){if(e.target.id==='adminModal')document.getElementById('adminModal').classList.remove('open')}
+
+// =================== PAGES ===================
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  window.scrollTo(0,0);
+  if(page==='packages')renderAllPackages();
+  if(page==='home'){renderFeatured();updateStats()}
+  if(page==='admin'&&!isAdmin){showAdminLogin();return}
+  if(page==='contact')populateContactSelect();
+  initScrollReveal();
+}
+
+// =================== THEME ===================
+function toggleTheme(){
+  isDark=!isDark;
+  document.documentElement.setAttribute('data-theme',isDark?'dark':'');
+  document.getElementById('themeIcon').textContent=isDark?'☀️':'🌙';
+  document.getElementById('themeLabel').textContent=isDark?'Light':'Dark';
+}
+
+// =================== WHATSAPP ===================
+function openWhatsApp(msg){
+  let num=settings.waNumber.replace(/\D/g,'');
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function sendWhatsAppEnquiry(){
+  let name=document.getElementById('cName').value||'Guest';
+  let phone=document.getElementById('cPhone').value||'Not provided';
+  let pkg=document.getElementById('cPackage').value||'General Enquiry';
+  let date=document.getElementById('cDate').value||'Flexible';
+  let msg=document.getElementById('cMsg').value||'';
+  let text=`Hi WanderLust! 🙏\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Package Interest:* ${pkg}\n*Travel Date:* ${date}\n*Message:* ${msg}\n\nPlease get in touch. Thank you!`;
+  openWhatsApp(text);
+}
+
+function submitForm(){showToast('Message sent! We will contact you soon. 🎉')}
+
+// =================== ADMIN ===================
+function showAdminLogin(){document.getElementById('adminModal').classList.add('open')}
+
+function doLogin(){
+  let u=document.getElementById('adminUser').value;
+  let p=document.getElementById('adminPass').value;
+  if(u==='admin'&&p==='admin123'){
+    isAdmin=true;
+    document.getElementById('adminModal').classList.remove('open');
+    showPage('admin');
+    adminNav('dashboard',null);
+    renderAdminTables();
+    showToast('Welcome to Admin Panel! 🎉');
+  }else showToast('Invalid credentials! Try admin/admin123');
+}
+
+function logout(){isAdmin=false;showPage('home');showToast('Logged out successfully')}
+
+function adminNav(section,el){
+  document.querySelectorAll('.sidebar-item').forEach(i=>i.classList.remove('active'));
+  if(el)el.classList.add('active');
+  ['dashboard','packages-list','add-package','settings','contact-settings'].forEach(s=>{
+    let el2=document.getElementById('admin-'+s);
+    if(el2)el2.style.display=s===section?'block':'none';
+  });
+  if(section==='packages-list')renderAdminTables();
+  if(section==='add-package'){
+    document.getElementById('formTitle').textContent='Add New Package';
+    document.getElementById('editId').value='';
+    clearForm();
+  }
+}
+
+function renderAdminTables(){
+  let dashBody=document.getElementById('dashPkgBody');
+  let adminBody=document.getElementById('adminPkgBody');
+  document.getElementById('pkgCount').textContent=packages.length;
+  document.getElementById('aDashPkg').textContent=packages.length;
+  let rows=packages.map(p=>`<tr>
+    <td><strong>${p.name}</strong></td>
+    <td>${p.location}</td>
+    <td>${p.category||'-'}</td>
+    <td>₹${(p.price||0).toLocaleString('en-IN')}</td>
+    <td>${p.duration}</td>
+    <td><span class="status-badge status-${p.status}">${p.status}</span></td>
+    <td><div class="action-btns"><button class="edit-btn" onclick="editPackage(${p.id})">Edit</button><button class="del-btn" onclick="deletePackage(${p.id})">Delete</button></div></td>
+  </tr>`).join('');
+  if(dashBody)dashBody.innerHTML=rows;
+  if(adminBody)adminBody.innerHTML=rows;
+}
+
+function clearForm(){
+  ['pkgName','pkgLocation','pkgBadge','pkgDuration','pkgGroup','pkgSeason','pkgDesc','pkgDetailDesc','pkgImg','pkgHighlights'].forEach(id=>{
+    let el=document.getElementById(id);if(el)el.value='';
+  });
+  document.getElementById('pkgPrice').value='';
+  document.getElementById('pkgCategory').value='beach';
+  document.getElementById('pkgInclusions').value='';
+  document.getElementById('statusActive').checked=true;
+}
+
+function editPackage(id){
+  let pkg=packages.find(p=>p.id===id);if(!pkg)return;
+  document.getElementById('formTitle').textContent='Edit Package';
+  document.getElementById('editId').value=id;
+  document.getElementById('pkgName').value=pkg.name||'';
+  document.getElementById('pkgLocation').value=pkg.location||'';
+  document.getElementById('pkgCategory').value=pkg.category||'beach';
+  document.getElementById('pkgBadge').value=pkg.badge||'';
+  document.getElementById('pkgPrice').value=pkg.price||'';
+  document.getElementById('pkgDuration').value=pkg.duration||'';
+  document.getElementById('pkgGroup').value=pkg.group||'';
+  document.getElementById('pkgSeason').value=pkg.season||'';
+  document.getElementById('pkgDesc').value=pkg.desc||'';
+  document.getElementById('pkgDetailDesc').value=pkg.detailDesc||'';
+  document.getElementById('pkgImg').value=pkg.img||'';
+  document.getElementById('pkgInclusions').value=(pkg.inclusions||[]).join(', ');
+  document.getElementById('pkgHighlights').value=(pkg.highlights||[]).join('\n');
+  document.getElementById(pkg.status==='active'?'statusActive':'statusInactive').checked=true;
+  adminNav('add-package',null);
+}
+
+function savePackage(){
+  let name=document.getElementById('pkgName').value.trim();
+  let location=document.getElementById('pkgLocation').value.trim();
+  let price=parseFloat(document.getElementById('pkgPrice').value)||0;
+  if(!name||!location){showToast('Please fill Name & Location!');return}
+  let data={
+    name,location,
+    category:document.getElementById('pkgCategory').value,
+    badge:document.getElementById('pkgBadge').value.trim(),
+    price,
+    duration:document.getElementById('pkgDuration').value.trim(),
+    group:document.getElementById('pkgGroup').value.trim(),
+    season:document.getElementById('pkgSeason').value.trim(),
+    desc:document.getElementById('pkgDesc').value.trim(),
+    detailDesc:document.getElementById('pkgDetailDesc').value.trim(),
+    img:document.getElementById('pkgImg').value.trim(),
+    inclusions:document.getElementById('pkgInclusions').value.split(',').map(s=>s.trim()).filter(Boolean),
+    highlights:document.getElementById('pkgHighlights').value.split('\n').map(s=>s.trim()).filter(Boolean),
+    status:document.querySelector('input[name="pkgStatus"]:checked').value,
+    emoji:'🌍'
+  };
+  let eid=parseInt(document.getElementById('editId').value);
+  if(eid){
+    let idx=packages.findIndex(p=>p.id===eid);
+    if(idx>=0){packages[idx]={...packages[idx],...data}}
+    showToast('Package updated successfully! ✓');
+  }else{
+    data.id=nextId++;
+    packages.push(data);
+    showToast('Package added successfully! ✓');
+  }
+  renderAdminTables();updateStats();populateContactSelect();
+  adminNav('packages-list',null);
+}
+
+function deletePackage(id){
+  if(!confirm('Delete this package?'))return;
+  packages=packages.filter(p=>p.id!==id);
+  renderAdminTables();updateStats();populateContactSelect();
+  showToast('Package deleted');
+}
+
+function saveSettings(){showToast('Settings saved! ✓')}
+
+function saveContactInfo(){
+  let email=document.getElementById('cEmail2').value;
+  let addr=document.getElementById('cAddr').value;
+  let wa=document.getElementById('cWA2').value;
+  settings.email=email;settings.address=addr;settings.waNumber=wa;
+  document.getElementById('contactEmail').textContent=email;
+  document.getElementById('contactAddress').textContent=addr;
+  showToast('Contact info updated! ✓');
+}
+
+// =================== TOAST ===================
+function showToast(msg){
+  let t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// =================== SCROLL REVEAL ===================
+function initScrollReveal(){
+  let obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+// COUNTER ANIMATION
+function animateCounter(el,target){
+  let start=0,dur=1500,step=target/dur*16;
+  let timer=setInterval(()=>{
+    start+=step;
+    if(start>=target){start=target;clearInterval(timer)}
+    el.textContent=Math.floor(start)+(el.dataset.suffix||'+');
+  },16);
+}
+
+window.addEventListener('load',()=>{
+  init();
+  setTimeout(()=>{
+    let s=document.getElementById('statPackages');
+    if(s){let n=packages.filter(p=>p.status==='active').length;s.dataset.suffix='+';animateCounter(s,n)}
+  },500);
+});
+</script>
+</body>
+</html>
